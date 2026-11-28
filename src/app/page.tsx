@@ -1,0 +1,184 @@
+import Image from "next/image";
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { Analytics } from "@vercel/analytics/react";
+import Header from "./site-header";
+
+const resumeUrl = "https://drive.google.com/file/d/1kZCLOSbtTa63ecW8r6O_0M84srmIU_T8/view?usp=drive_link";
+const projects = [
+  {
+    number: "01",
+    category: "PERSONAL AI · MULTIMODAL RAG",
+    title: "A second brain that can actually find things.",
+    description: "A personal Life OS that turns notes, documents, and voice into searchable memory. The retrieval pipeline combines semantic search, reranking, OCR, and Whisper transcription to return useful context quickly.",
+    result: "92% retrieval accuracy · 1,000+ documents · under 500ms",
+    tags: ["RAG", "Whisper", "OCR", "HNSW", "Semantic cache"],
+    mark: "MEMORY / 01",
+  },
+  {
+    number: "02",
+    category: "VOICE AI · ENTERPRISE AUTOMATION",
+    title: "Voice agents built for real conversations.",
+    description: "At digiPanda, I build agentic voice systems that connect natural conversations with business workflows. The work spans orchestration, tool calling, integrations, and the reliability details that make agents useful in production.",
+    result: "Multi-step agents · business integrations · production focused",
+    tags: ["Voice AI", "Agentic systems", "LLMs", "Integrations"],
+    mark: "VOICE / 02",
+  },
+  {
+    number: "03",
+    category: "WORKFLOW AUTOMATION · N8N",
+    title: "An automation suite that keeps client work moving.",
+    description: "A set of deployed n8n workflows that connect client tools, move data, and handle repeatable operations. Hosted on AWS, with clear handoffs and resilient paths for the cases that need a person.",
+    result: "3 client-serving workflows deployed on AWS",
+    tags: ["n8n", "AWS", "Webhooks", "APIs", "Automation"],
+    mark: "SYSTEMS / 03",
+  },
+];
+
+const experiences = [
+  {
+    date: "MAR 2026 — PRESENT",
+    company: "digiPanda Consulting Pvt Ltd",
+    title: "AI Automation Engineer · Agentic Systems & Voice AI",
+    place: "Noida · On-site",
+    points: [
+      "Design and build agentic voice AI systems that connect conversational interfaces with business workflows.",
+      "Develop automation workflows and integrations with a focus on dependable production behavior.",
+    ],
+  },
+  {
+    date: "AUG 2025 — JAN 2026",
+    company: "Seceon Inc",
+    title: "Software Engineer Intern · AI Platform & MCP Server",
+    place: "Hybrid",
+    points: [
+      "Contributed to AI platform capabilities and MCP server integrations for security operations workflows.",
+      "Worked across APIs and backend services to make AI-assisted tooling easier to integrate.",
+    ],
+  },
+  {
+    date: "JUL 2025 — AUG 2025",
+    company: "KPB Support Solution Pvt Ltd",
+    title: "Backend Developer Intern",
+    place: "Remote",
+    points: [
+      "Built and maintained backend features using Node.js and Express.",
+      "Worked with REST APIs, data handling, and collaborative delivery in a remote team.",
+    ],
+  },
+];
+
+export default function Home() {
+  return (
+    <main className="portfolio" id="home">
+      <Header />
+
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="shell hero-copy">
+          <div className="eyebrow"><b>AI AUTOMATION ENGINEER</b> &nbsp;·&nbsp; NOIDA, INDIA</div>
+          <h1 id="hero-title">Shubham<br /><em>Kushwaha.</em></h1>
+          <div className="hero-tag">I BUILD SYSTEMS THAT GIVE YOU TIME BACK.</div>
+          <p>I turn messy, repetitive work into calm, reliable software — through AI agents, voice interfaces, and thoughtful automation.</p>
+          <div className="actions">
+            <a className="button" href="#work">Explore my work <ArrowDown size={14} /></a>
+            <a className="underlink" href={resumeUrl} target="_blank" rel="noreferrer">View résumé <ArrowUpRight size={12} /></a>
+          </div>
+          <div className="socials">
+            <a href="https://github.com/shubham3k" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={16} /></a>
+            <a href="https://www.linkedin.com/in/shubham-kushwaha-bb1712251/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={16} /></a>
+            <a href="mailto:shubhamkushwaha2536@gmail.com" aria-label="Email"><Mail size={16} /></a>
+          </div>
+        </div>
+        <div className="hero-foot">INDEPENDENT THINKING<br />USEFUL SOFTWARE<br />BUILT WITH INTENTION</div>
+      </section>
+
+      <section className="section" id="about">
+        <div className="shell">
+          <div className="kicker"><b>01</b><i /> A LITTLE ABOUT ME</div>
+          <h2 className="heading">Practical AI.<br /><em>Human outcomes.</em></h2>
+          <div className="intro-layout">
+            <p className="intro">I’m an AI automation engineer working where product thinking meets applied AI. I like the hard middle: taking a promising model or workflow and making it dependable enough for someone else to rely on.</p>
+            <div className="portrait-card"><Image src="/data/portrait.jpeg" alt="Shubham Kushwaha" fill sizes="(max-width: 540px) 110px, 190px" /></div>
+          </div>
+          <div className="stats">
+            <div><strong>92<span>%</span></strong><small>RAG retrieval accuracy</small></div>
+            <div><strong>200<span>K</span></strong><small>Embeddings searched</small></div>
+            <div><strong>&lt;500<span>ms</span></strong><small>Average retrieval time</small></div>
+            <div><strong>160<span>+</span></strong><small>LeetCode problems solved</small></div>
+          </div>
+          <div className="education">
+            <div><h3>Kashi Institute of Technology</h3><p>B.Tech, Computer Science &amp; Engineering · CGPA 7.49</p></div>
+            <span>2022 — 2026</span>
+          </div>
+          <div className="achievements">CONTINUOUS LEARNING &nbsp;·&nbsp; Google Cloud DevOps — KodeKloud &nbsp;·&nbsp; GIS — IIRS / ISRO &nbsp;·&nbsp; McKinsey Forward</div>
+        </div>
+      </section>
+
+      <section className="section alt" id="work">
+        <div className="shell">
+          <div className="kicker"><b>02</b><i /> SELECTED WORK</div>
+          <h2 className="heading">Thoughtful tools.<br /><em>Measurable impact.</em></h2>
+          <p className="intro">A few systems I’ve worked on across personal AI, voice, and business automation.</p>
+          {projects.map((project) => (
+            <article className="project" key={project.number}>
+              <div className="art" aria-label={`Abstract artwork for ${project.title}`}>
+                <span className="art-label">{project.mark}</span>
+                <div className="art-center">{project.number}<br />SYSTEM</div>
+              </div>
+              <div className="project-copy">
+                <div className="category">{project.category}</div>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <div className="result">↗ &nbsp;{project.result}</div>
+                <div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                <a className="project-link" href="https://github.com/shubham3k" target="_blank" rel="noreferrer">More on GitHub <ArrowUpRight size={13} /></a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section" id="experience">
+        <div className="shell">
+          <div className="kicker"><b>03</b><i /> WHERE I’VE BEEN</div>
+          <h2 className="heading">Good work comes<br /><em>from good teams.</em></h2>
+          <p className="intro">A growing career across AI platforms, backend engineering, and automation.</p>
+          <div className="roles">
+            {experiences.map((experience) => (
+              <article className="role" key={experience.company}>
+                <div className="role-top"><span>{experience.date}</span><span>{experience.place}</span></div>
+                <h3>{experience.company}</h3>
+                <div className="role-title">{experience.title}</div>
+                <ul>{experience.points.map((point) => <li key={point}>{point}</li>)}</ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section alt" id="toolkit">
+        <div className="shell">
+          <div className="kicker"><b>04</b><i /> MY TOOLKIT</div>
+          <h2 className="heading">Curious by nature.<br /><em>Practical by default.</em></h2>
+          <div className="skill-grid">
+            <div className="skill"><h3>AI &amp; Agents</h3><p>OpenAI · Anthropic · Gemini · LangChain · LangGraph · CrewAI · MCP · RAG · Prompt engineering</p></div>
+            <div className="skill"><h3>Retrieval &amp; Data</h3><p>Embeddings · ChromaDB · pgvector · HNSW · Hybrid search · Semantic caching · MongoDB · PostgreSQL</p></div>
+            <div className="skill"><h3>Automation &amp; Backend</h3><p>n8n · Make · Zapier · Node.js · Express · REST · GraphQL · Webhooks</p></div>
+            <div className="skill"><h3>Build &amp; Ship</h3><p>JavaScript · TypeScript · Python · Java · React · Next.js · AWS · Docker · Nginx · GitHub Actions · Linux</p></div>
+          </div>
+          <div className="specialist"><b>ENGINEERING VALUES</b><span>Reliability · Clear interfaces · Useful observability · Thoughtful fallbacks · Human handoffs</span></div>
+        </div>
+      </section>
+
+      <section className="contact" id="contact">
+        <div className="shell">
+          <div className="kicker"><b>05</b><i /> HAVE SOMETHING IN MIND?</div>
+          <h2>Let’s make<br /><em>work work.</em></h2>
+          <p className="contact-copy">I’m open to thoughtful conversations, ambitious problems, and teams who care about what they ship.</p>
+          <a className="email" href="mailto:shubhamkushwaha2536@gmail.com">shubhamkushwaha2536@gmail.com <ArrowUpRight size={14} /></a>
+          <footer className="footer"><span>© {new Date().getFullYear()} SHUBHAM KUSHWAHA</span><span>BUILT WITH CARE IN INDIA</span><a href="#home">BACK TO TOP ↑</a></footer>
+        </div>
+      </section>
+      <Analytics />
+    </main>
+  );
+}
