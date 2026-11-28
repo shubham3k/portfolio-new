@@ -15,3 +15,4 @@
 .intro-layout{display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:center;gap:30px;margin:25px 0 48px 185px}.intro-layout .intro{margin:0}.portrait-card{position:relative;height:190px;overflow:hidden;border:1px solid var(--line);border-radius:50%;background:var(--panel2)}.portrait-card img{object-fit:cover;object-position:center 35%;filter:saturate(.72)}
 @media(max-width:760px){.intro-layout{margin-left:0}}
 @media(max-width:540px){.intro-layout{grid-template-columns:minmax(0,1fr) 108px;gap:15px}.portrait-card{height:108px}}
+.project-highlights{display:grid;gap:7px;padding:0;margin:14px 0 16px;list-style:none}.project-highlights li{position:relative;padding-left:13px;color:var(--soft);font-size:10px;line-height:1.75}.project-highlights li::before{content:'↳';position:absolute;left:0;color:var(--sage)}

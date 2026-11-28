@@ -8,29 +8,58 @@ const projects = [
   {
     number: "01",
     category: "PERSONAL AI · MULTIMODAL RAG",
-    title: "A second brain that can actually find things.",
-    description: "A personal Life OS that turns notes, documents, and voice into searchable memory. The retrieval pipeline combines semantic search, reranking, OCR, and Whisper transcription to return useful context quickly.",
+    title: "Personal Life OS",
+    description: "A multimodal knowledge system that makes personal notes, documents, images, and voice recordings searchable from one place. It turns scattered information into a useful memory layer, then retrieves the right context when a question comes up.",
+    highlights: [
+      "Process documents and notes alongside OCR-extracted image text and Whisper-generated audio transcripts.",
+      "Index more than 200K embeddings and search across a library of 1,000+ documents using a retrieval-augmented generation pipeline.",
+      "Tune retrieval and response flow for 92% retrieval accuracy with typical queries completing in under 500ms.",
+    ],
     result: "92% retrieval accuracy · 1,000+ documents · under 500ms",
-    tags: ["RAG", "Whisper", "OCR", "HNSW", "Semantic cache"],
+    tags: ["Python", "FastAPI", "LangChain", "ChromaDB", "pgvector", "Whisper", "OCR"],
     mark: "MEMORY / 01",
   },
   {
     number: "02",
     category: "VOICE AI · ENTERPRISE AUTOMATION",
-    title: "Voice agents built for real conversations.",
-    description: "At digiPanda, I build agentic voice systems that connect natural conversations with business workflows. The work spans orchestration, tool calling, integrations, and the reliability details that make agents useful in production.",
-    result: "Multi-step agents · business integrations · production focused",
-    tags: ["Voice AI", "Agentic systems", "LLMs", "Integrations"],
+    title: "Voice Agents for Enterprise",
+    description: "Bilingual English and Hindi voice agents built for real estate and insurance workflows. The agents guide callers through natural conversations, capture useful lead information, and pass qualified outcomes into the team’s existing CRM process.",
+    highlights: [
+      "Automate lead qualification and objection handling while keeping the conversation natural in both English and Hindi.",
+      "Connect agent actions to CRM APIs so captured details and next steps move into the client workflow.",
+      "Own delivery across requirements, integration, deployment, monitoring, and documentation.",
+    ],
+    result: "Bilingual deployments · real estate and insurance · CRM handoff",
+    tags: ["LLM APIs", "Voice AI", "English + Hindi", "CRM APIs", "Tool calling"],
     mark: "VOICE / 02",
   },
   {
     number: "03",
     category: "WORKFLOW AUTOMATION · N8N",
-    title: "An automation suite that keeps client work moving.",
-    description: "A set of deployed n8n workflows that connect client tools, move data, and handle repeatable operations. Hosted on AWS, with clear handoffs and resilient paths for the cases that need a person.",
-    result: "3 client-serving workflows deployed on AWS",
-    tags: ["n8n", "AWS", "Webhooks", "APIs", "Automation"],
+    title: "n8n Agency Automation Suite",
+    description: "Three client-serving AI workflows that take recurring agency tasks from request to handoff. The suite runs on AWS and gives the team repeatable ways to onboard clients, prepare content, and report on campaign activity.",
+    highlights: [
+      "Automate client onboarding and generate a strategy brief in about 60 seconds.",
+      "Create platform-specific social captions and compile weekly campaign reports from connected tools and APIs.",
+      "Deploy the workflows over HTTPS on AWS EC2, using Docker and Nginx for hosting and routing.",
+    ],
+    result: "3 live workflows · AWS EC2 · onboarding brief in about 60 seconds",
+    tags: ["n8n", "Gemini API", "Docker", "Nginx", "AWS EC2", "Webhooks"],
     mark: "SYSTEMS / 03",
+  },
+  {
+    number: "04",
+    category: "LLM RELIABILITY · AGENTIC RAG",
+    title: "A more resilient layer for LLM applications.",
+    description: "A reliability layer for applications that depend on language models. It combines provider routing, safe retries, output validation, semantic caching, and persistent memory so an upstream model failure does not have to become a user-facing failure.",
+    highlights: [
+      "Route requests across Groq, Cerebras, Gemini, and Ollama with fallback behavior when a provider is unavailable.",
+      "Use circuit breakers and validated structured outputs to contain failures and keep downstream steps predictable.",
+      "Reuse semantically similar responses through a cache with an 89% hit rate, while keeping persistent agent memory available across sessions.",
+    ],
+    result: "4-provider fallback · 89% semantic-cache hit rate",
+    tags: ["Groq", "Cerebras", "Gemini", "Ollama", "Pydantic", "pgvector"],
+    mark: "RELIABILITY / 04",
   },
 ];
 
@@ -41,8 +70,9 @@ const experiences = [
     title: "AI Automation Engineer · Agentic Systems & Voice AI",
     place: "Noida · On-site",
     points: [
-      "Design and build agentic voice AI systems that connect conversational interfaces with business workflows.",
-      "Develop automation workflows and integrations with a focus on dependable production behavior.",
+      "Built and deployed bilingual English and Hindi voice agents for real estate and insurance, automating lead qualification, objection handling, and CRM handoffs.",
+      "Created 50+ multi-step workflows across n8n, Make.com, and Zapier to reduce manual information extraction, classification, and content-processing handoffs.",
+      "Integrated LLM agents with CRM APIs and handled delivery from requirements through deployment, monitoring, and documentation.",
     ],
   },
   {
@@ -51,8 +81,9 @@ const experiences = [
     title: "Software Engineer Intern · AI Platform & MCP Server",
     place: "Hybrid",
     points: [
-      "Contributed to AI platform capabilities and MCP server integrations for security operations workflows.",
-      "Worked across APIs and backend services to make AI-assisted tooling easier to integrate.",
+      "Built MCP integrations and tool-calling pipelines that let LLMs query live security data in an AI-driven SIEM platform.",
+      "Developed Python log-parsing and ingestion services to normalize firewall and network-device logs into structured, AI-ready records.",
+      "Contributed backend services for high-volume event streams and AI-based classification.",
     ],
   },
   {
@@ -61,8 +92,9 @@ const experiences = [
     title: "Backend Developer Intern",
     place: "Remote",
     points: [
-      "Built and maintained backend features using Node.js and Express.",
-      "Worked with REST APIs, data handling, and collaborative delivery in a remote team.",
+      "Designed backend architecture and REST APIs for an ERP system using Node.js and Express, with JWT authentication and role-based access control.",
+      "Designed PostgreSQL schemas and MongoDB aggregation queries to support the application’s data and reporting needs.",
+      "Improved API performance through query optimization and structured data modeling.",
     ],
   },
 ];
@@ -128,6 +160,7 @@ export default function Home() {
                 <div className="category">{project.category}</div>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
+                <ul className="project-highlights">{project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
                 <div className="result">↗ &nbsp;{project.result}</div>
                 <div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 <a className="project-link" href="https://github.com/shubham3k" target="_blank" rel="noreferrer">More on GitHub <ArrowUpRight size={13} /></a>
